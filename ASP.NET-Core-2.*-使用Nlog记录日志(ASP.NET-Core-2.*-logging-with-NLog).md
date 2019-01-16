@@ -99,6 +99,22 @@ We use this example:
 </nlog>
 ```
 
+### 基本配置
+```xml
+<nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      autoReload="true"
+      throwConfigExceptions="true"
+      internalLogLevel="info"
+      internalLogFile="./internal-nlog-AspNetCore2.txt">
+```
+NLog 根节点以下几种配置需要注意
+
+* **autoReload**:配置修改是否自动加载。
+* **throwExceptions**:日志出现异常时是否需要抛出异常，若配置为true日志记录异常时由于没有捕获异常，会导致程序挂掉。
+* **internalLogLevel**:表示nlog日志的执行日志记录等级。
+* **internalLogFile**:表示nlog日志的执行日志记录的位置。通过./XXXX的方式可以配置到程序的相对目录。
+
 More details of the config file are [here](https://github.com/NLog/NLog/wiki/Configuration-file).
 
 If you like to include other targets or layout renderers, check the  [Platform support](https://github.com/nlog/nlog/wiki/platform-support) table, as there is a limited set implemented. Check the column `NetStandard`. To read more about  NetStandard, see [the docs from Microsoft](https://docs.microsoft.com/en-us/dotnet/articles/standard/library)
