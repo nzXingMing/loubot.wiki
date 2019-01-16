@@ -26,6 +26,7 @@ In Visual Studio 2017.
 
 Install the latest:
 - [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/) 4.5+
+![20190116185155](https://user-images.githubusercontent.com/46446425/51244401-fe746680-19bf-11e9-84d2-6ef773045f70.png)
 - Update the [NLog](https://www.nuget.org/packages/NLog/) package if possible
 
 in csproj:
