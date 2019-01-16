@@ -38,7 +38,9 @@ Install the latest:
 ![20190116185155](https://user-images.githubusercontent.com/46446425/51244401-fe746680-19bf-11e9-84d2-6ef773045f70.png)
 
 或者通过Nuget获取NLog库包
+
 `Install-Package NLog -Version 4.5.11`
+
 `Install-Package NLog.Web.AspNetCore -Version 4.7.1`
 
 - Update the [NLog](https://www.nuget.org/packages/NLog/) package if possible 
