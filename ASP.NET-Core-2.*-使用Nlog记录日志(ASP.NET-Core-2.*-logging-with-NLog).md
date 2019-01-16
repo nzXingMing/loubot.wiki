@@ -1,3 +1,11 @@
+NLog是适用于各种.net平台(包括.net standard)的灵活而免费的日志记录平台。通过NLog, 可以轻松地写入多个目标。(数据库、文件、控制台), 并动态更改日志记录配置。
+
+NLog支持结构化和传统日志记录。NLog的特点: 高性能、易于使用、易于扩展和灵活配置。
+
+### 目的
+
+本文为了探究NLog的使用方式，以及如何通过NLog将日志统一收集查看并管理。
+
 ---
  ⚠️   Needs NLog.Web.AspNetCore 4.5+
 
@@ -28,6 +36,11 @@ Install the latest:
 - [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/) 4.5+
 在**浏览**选项卡下，搜索输入框输入NLog.Web.AspNetCore，参考下图，安装NLog.Web.AspNetCore 4.7.1版本
 ![20190116185155](https://user-images.githubusercontent.com/46446425/51244401-fe746680-19bf-11e9-84d2-6ef773045f70.png)
+
+或者通过Nuget获取NLog库包
+`Install-Package NLog -Version 4.5.11`
+`Install-Package NLog.Web.AspNetCore -Version 4.7.1`
+
 - Update the [NLog](https://www.nuget.org/packages/NLog/) package if possible 
 在**浏览**选项卡下，搜索输入框输入NLog，参考下图，安装NLog 4.5.11版本
 ![20190116185650](https://user-images.githubusercontent.com/46446425/51244630-835f8000-19c0-11e9-806a-f78706fd7bb0.png)
@@ -35,12 +48,16 @@ Install the latest:
 in csproj:
 
 ```xml
-<PackageReference Include="NLog.Web.AspNetCore" Version="4.5.4" />
-<PackageReference Include="NLog" Version="4.5.4" />
+<PackageReference Include="NLog.Web.AspNetCore" Version="4.7.1" />
+<PackageReference Include="NLog" Version="4.5.11" />
 ```
 
 ### 2. Create a nlog.config file. 
 Create nlog.config (lowercase all) file in the root of your project.
+在web或者api项目根目录下创建文件nlog.config，文件名全部小写
+![20190116190137](https://user-images.githubusercontent.com/46446425/51244895-2d3f0c80-19c1-11e9-89a9-bb82a968f021.png)
+
+NLog可以通过配置方式轻松的记录不同等级，不同结构的日志。
 
 We use this example:
 
